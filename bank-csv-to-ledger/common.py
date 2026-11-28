@@ -20,6 +20,10 @@ LEDGER_FIELDS = ["id", "date", "description", "amount", "category", "include",
 # Categories that only matter for Universal Credit reporting (not HMRC trading expenses).
 UC_ONLY_CATEGORIES = {"Income Tax / NI paid (UC only)", "Pension contribution (UC only)"}
 EXCLUDED_CATEGORIES = {"Transfer / personal (excluded)"}
+# Never an allowable expense for UC (reg 58(3)(c): repayment of loan capital) or for tax. Excluded from every total.
+NOT_EXPENSE_CATEGORIES = {"Loan capital repayment (not an expense)"}
+TAXNI_CATEGORY = "Income Tax / NI paid (UC only)"
+PENSION_CATEGORY = "Pension contribution (UC only)"
 INCOME_CATEGORIES = {"Turnover (sales and fees)", "Other business income"}
 
 
@@ -86,10 +90,42 @@ def is_income(r):
     return r["amount"] > 0 and r["category"] in INCOME_CATEGORIES
 
 
-def is_hmrc_expense(r):
-    return (r["amount"] < 0 and r["category"] not in INCOME_CATEGORIES
+def is_expense_category(r):
+    """True if the row sits in an expense category (it is not income, UC-only, excluded or unreviewed)."""
+    return (r["category"] not in INCOME_CATEGORIES
             and r["category"] not in UC_ONLY_CATEGORIES
+            and r["category"] not in NOT_EXPENSE_CATEGORIES
             and r["category"] != "UNREVIEWED")
+
+
+def expense_amount(r):
+    """Net expense for a row in an expense category: a payment out is positive, a refund is negative."""
+    return -r["amount"]
+
+
+def is_hmrc_expense(r):
+    """A payment out in an expense category."""
+    return r["amount"] < 0 and is_expense_category(r)
+
+
+def is_expense_refund(r):
+    """A positive amount in an expense category, e.g. a supplier refund. Never silently dropped."""
+    return r["amount"] > 0 and is_expense_category(r)
+
+
+def is_tax_refund(r):
+    """A positive amount in the UC-only tax/NI category, e.g. an HMRC refund. UC receipts include it (reg 57(4))."""
+    return r["amount"] > 0 and r["category"] == TAXNI_CATEGORY
+
+
+def is_ignored_positive(r):
+    """Positive rows that no total uses (e.g. a pension refund). Counted so a warning can be printed."""
+    return r["amount"] > 0 and r["category"] == PENSION_CATEGORY
+
+
+def is_ignored_income_outflow(r):
+    """Negative rows in an income category (e.g. a customer refund). Not counted: the user must review them."""
+    return r["amount"] < 0 and r["category"] in INCOME_CATEGORIES
 
 
 def unreviewed(rows):

@@ -1,22 +1,128 @@
 {
   "_note": "Keyword rules. First match wins. 'sign' is in, out or any. Edit freely. A match is only a suggestion: review every row. Category names follow Self Assessment style headings; check current GOV.UK guidance or ask an adviser.",
-  "transfer_words": ["POT TRANSFER", "TRANSFER TO", "TRANSFER FROM", "MOVE TO SPACE", "SAVING SPACE", "OWN ACCOUNT", "INTERNAL"],
+  "transfer_words": [
+    "POT TRANSFER",
+    "TRANSFER TO",
+    "TRANSFER FROM",
+    "MOVE TO SPACE",
+    "SAVING SPACE",
+    "OWN ACCOUNT",
+    "INTERNAL"
+  ],
   "rules": [
-    {"match": "STRIPE|PAYPAL|SUMUP|IZETTLE|SQUARE|EBAY|ETSY|SHOPIFY|WOOCOMMERCE|PAYHIP", "sign": "in", "category": "Turnover (sales and fees)", "flag": "Platform payout: check it is not net of fees (record gross sales and fees separately)"},
-    {"match": "STRIPE|PAYPAL|SUMUP|IZETTLE|SQUARE|EBAY|ETSY|SHOPIFY|PAYHIP", "sign": "out", "category": "Bank and card charges", "flag": "Platform charge: check whether it is a fee or a purchase"},
-    {"match": "ROYAL MAIL|EVRI|HERMES|PARCELFORCE|DPD|YODEL|POST OFFICE|STAMPS", "sign": "out", "category": "Phone, stationery and office costs"},
-    {"match": "GOOGLE ADS|FACEBOOK ADS|META ADS|FB ADS|TIKTOK ADS|VISTAPRINT|MOO\\.COM|CANVA", "sign": "out", "category": "Advertising and marketing"},
-    {"match": "VODAFONE|EE LIMITED|THREE|O2|GIFFGAFF|BT GROUP|SKY BROADBAND|PLUSNET|VIRGIN MEDIA", "sign": "out", "category": "Phone, stationery and office costs", "flag": "Mixed use? Only the business part counts"},
-    {"match": "STAPLES|PAPERCHASE|RYMAN|OFFICE SUPPLIES", "sign": "out", "category": "Phone, stationery and office costs"},
-    {"match": "OCTOPUS ENERGY|BRITISH GAS|EDF|E\\.ON|OVO|BULB|THAMES WATER|COUNCIL TAX", "sign": "out", "category": "Rent, rates, power and insurance", "flag": "Home bills are mixed use: only the business part counts"},
-    {"match": "AVIVA|HISCOX|AXA|DIRECT LINE|INSURANCE", "sign": "out", "category": "Rent, rates, power and insurance"},
-    {"match": "TFL|TRAINLINE|NATIONAL RAIL|LNER|AVANTI|GWR|UBER|BOLT|PARKING|RINGGO|PAYBYPHONE|SHELL|BP |ESSO|TEXACO|FUEL", "sign": "out", "category": "Car, van and travel", "flag": "If you use flat-rate mileage (UC or HMRC) you cannot also claim actual vehicle costs"},
-    {"match": "ACCOUNTANT|ACCOUNTING|SOLICITOR|LEGAL|XERO|QUICKBOOKS|FREEAGENT", "sign": "out", "category": "Accountancy, legal and professional fees"},
-    {"match": "BANK CHARGE|ACCOUNT FEE|OVERDRAFT FEE|INTEREST CHARGED|MONTHLY FEE", "sign": "out", "category": "Bank and card charges"},
-    {"match": "HMRC.*(SELF ASSESSMENT|TAX|PAYMENT ON ACCOUNT)|HMRC NI|CLASS 2|CLASS 4", "sign": "out", "category": "Income Tax / NI paid (UC only)", "flag": "Not an HMRC trading expense. Counts only in the UC calculation"},
-    {"match": "NEST PENSION|PENSION|SIPP|STANDARD LIFE", "sign": "out", "category": "Pension contribution (UC only)", "flag": "Not an HMRC trading expense. Counts only in the UC calculation"},
-    {"match": "ALIEXPRESS|ALIBABA|WHOLESALE|SUPPLIER|STOCK|WORKSHOP|MATERIALS", "sign": "out", "category": "Cost of goods bought for resale", "flag": "Stock bought for resale only, not private purchases"},
-    {"match": "AMAZON|APPLE\\.COM|CURRYS|DELL|LENOVO|SCREWFIX|B&Q|TOOL", "sign": "out", "category": "Equipment and tools (check treatment)", "flag": "Equipment: check how it is treated for tax and for UC"},
-    {"match": "SALARY|WAGES", "sign": "in", "category": "UNREVIEWED", "flag": "Looks like employment pay, not trading income"}
+    {
+      "match": "HMRC.*(REFUND|REPAYMENT|REPAID)|VAT REFUND|TAX REFUND|NI REFUND",
+      "sign": "in",
+      "category": "Income Tax / NI paid (UC only)",
+      "flag": "Refund of tax, VAT or NI relating to the trade counts as a receipt for UC (reg 57(4)). Check it relates to the trade"
+    },
+    {
+      "match": "REFUND|REFUNDED|REVERSAL|CHARGEBACK|CASHBACK",
+      "sign": "in",
+      "category": "UNREVIEWED",
+      "flag": "Refund: if it is a supplier refund, give it the same category as the original cost so it nets off; if a customer payment, use a turnover category"
+    },
+    {
+      "match": "STRIPE|PAYPAL|SUMUP|IZETTLE|SQUARE|EBAY|ETSY|SHOPIFY|WOOCOMMERCE|PAYHIP",
+      "sign": "in",
+      "category": "Turnover (sales and fees)",
+      "flag": "Platform payout: check it is not net of fees (record gross sales and fees separately)"
+    },
+    {
+      "match": "STRIPE|PAYPAL|SUMUP|IZETTLE|SQUARE|EBAY|ETSY|SHOPIFY|PAYHIP",
+      "sign": "out",
+      "category": "Bank and card charges",
+      "flag": "Platform charge: check whether it is a fee or a purchase"
+    },
+    {
+      "match": "ROYAL MAIL|EVRI|HERMES|PARCELFORCE|DPD|YODEL|POST OFFICE|STAMPS",
+      "sign": "out",
+      "category": "Phone, stationery and office costs"
+    },
+    {
+      "match": "GOOGLE ADS|FACEBOOK ADS|META ADS|FB ADS|TIKTOK ADS|VISTAPRINT|MOO\\.COM|CANVA",
+      "sign": "out",
+      "category": "Advertising and marketing"
+    },
+    {
+      "match": "VODAFONE|EE LIMITED|THREE|O2|GIFFGAFF|BT GROUP|SKY BROADBAND|PLUSNET|VIRGIN MEDIA",
+      "sign": "out",
+      "category": "Phone, stationery and office costs",
+      "flag": "Mixed use? Only the business part counts"
+    },
+    {
+      "match": "STAPLES|PAPERCHASE|RYMAN|OFFICE SUPPLIES",
+      "sign": "out",
+      "category": "Phone, stationery and office costs"
+    },
+    {
+      "match": "OCTOPUS ENERGY|BRITISH GAS|EDF|E\\.ON|OVO|BULB|THAMES WATER|COUNCIL TAX",
+      "sign": "out",
+      "category": "Rent, rates, power and insurance",
+      "flag": "Home bills are mixed use: only the business part counts"
+    },
+    {
+      "match": "AVIVA|HISCOX|AXA|DIRECT LINE|INSURANCE",
+      "sign": "out",
+      "category": "Rent, rates, power and insurance"
+    },
+    {
+      "match": "TFL|TRAINLINE|NATIONAL RAIL|LNER|AVANTI|GWR|UBER|BOLT|PARKING|RINGGO|PAYBYPHONE|SHELL|BP |ESSO|TEXACO|FUEL",
+      "sign": "out",
+      "category": "Car, van and travel",
+      "flag": "If you use flat-rate mileage (UC or HMRC) you cannot also claim actual vehicle costs"
+    },
+    {
+      "match": "ACCOUNTANT|ACCOUNTING|SOLICITOR|LEGAL|XERO|QUICKBOOKS|FREEAGENT",
+      "sign": "out",
+      "category": "Accountancy, legal and professional fees"
+    },
+    {
+      "match": "LOAN INTEREST|INTEREST ON LOAN",
+      "sign": "out",
+      "category": "Loan interest",
+      "flag": "UC allows business loan interest up to £41 a month (reg 58(3A)); check it is a business loan"
+    },
+    {
+      "match": "LOAN REPAYMENT|LOAN PAYMENT|LOAN INSTALMENT|CAPITAL REPAYMENT|FUNDING CIRCLE|ZOPA|STARTUP LOANS|START UP LOANS",
+      "sign": "out",
+      "category": "Loan capital repayment (not an expense)",
+      "flag": "Repaying loan capital is not an allowable expense for UC (reg 58(3)(c)) or tax. If part is interest, split it out as 'Loan interest'"
+    },
+    {
+      "match": "BANK CHARGE|ACCOUNT FEE|OVERDRAFT FEE|INTEREST CHARGED|MONTHLY FEE",
+      "sign": "out",
+      "category": "Bank and card charges"
+    },
+    {
+      "match": "HMRC.*(SELF ASSESSMENT|TAX|PAYMENT ON ACCOUNT)|HMRC NI|CLASS 2|CLASS 4",
+      "sign": "out",
+      "category": "Income Tax / NI paid (UC only)",
+      "flag": "Not an HMRC trading expense. Counts only in the UC calculation"
+    },
+    {
+      "match": "NEST PENSION|PENSION|SIPP|STANDARD LIFE",
+      "sign": "out",
+      "category": "Pension contribution (UC only)",
+      "flag": "Not an HMRC trading expense. Counts only in the UC calculation"
+    },
+    {
+      "match": "ALIEXPRESS|ALIBABA|WHOLESALE|SUPPLIER|STOCK|WORKSHOP|MATERIALS",
+      "sign": "out",
+      "category": "Cost of goods bought for resale",
+      "flag": "Stock bought for resale only, not private purchases"
+    },
+    {
+      "match": "AMAZON|APPLE\\.COM|CURRYS|DELL|LENOVO|SCREWFIX|B&Q|TOOL",
+      "sign": "out",
+      "category": "Equipment and tools (check treatment)",
+      "flag": "Equipment: check how it is treated for tax and for UC"
+    },
+    {
+      "match": "SALARY|WAGES",
+      "sign": "in",
+      "category": "UNREVIEWED",
+      "flag": "Looks like employment pay, not trading income"
+    }
   ]
 }

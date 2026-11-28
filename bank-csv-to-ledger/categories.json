@@ -11,6 +11,18 @@
   ],
   "rules": [
     {
+      "match": "HMRC.*VAT.*(REFUND|REPAYMENT|REPAID)|VAT REFUND|VAT REPAYMENT",
+      "sign": "in",
+      "category": "VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)",
+      "flag": "VAT repaid by HMRC. For UC this counts as a receipt (reg 57(4)) if it relates to the trade. Not a tax income figure. Unregistered traders should not usually see this."
+    },
+    {
+      "match": "HMRC.*VAT|VAT CUMBERNAULD|VAT PAYMENT",
+      "sign": "out",
+      "category": "VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)",
+      "flag": "VAT paid to HMRC. For UC it is only deducted if you report VAT-inclusive earnings (pass --vat-inclusive to the uc tool; default is off). Excluded from tax and MTD totals. Unregistered traders should leave VAT on purchases in the original expense category."
+    },
+    {
       "match": "HMRC.*(REFUND|REPAYMENT|REPAID)|VAT REFUND|TAX REFUND|NI REFUND",
       "sign": "in",
       "category": "Income Tax / NI paid (UC only)",

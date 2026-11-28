@@ -18,12 +18,14 @@ LEDGER_FIELDS = ["id", "date", "description", "amount", "category", "include",
                  "flags", "source"]
 
 # Categories that only matter for Universal Credit reporting (not HMRC trading expenses).
-UC_ONLY_CATEGORIES = {"Income Tax / NI paid (UC only)", "Pension contribution (UC only)"}
+UC_ONLY_CATEGORIES = {"Income Tax / NI paid (UC only)", "Pension contribution (UC only)",
+                     "VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)"}
 EXCLUDED_CATEGORIES = {"Transfer / personal (excluded)"}
 # Never an allowable expense for UC (reg 58(3)(c): repayment of loan capital) or for tax. Excluded from every total.
 NOT_EXPENSE_CATEGORIES = {"Loan capital repayment (not an expense)"}
 TAXNI_CATEGORY = "Income Tax / NI paid (UC only)"
 PENSION_CATEGORY = "Pension contribution (UC only)"
+VAT_HMRC_CATEGORY = "VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)"
 INCOME_CATEGORIES = {"Turnover (sales and fees)", "Other business income"}
 
 
@@ -116,6 +118,16 @@ def is_expense_refund(r):
 def is_tax_refund(r):
     """A positive amount in the UC-only tax/NI category, e.g. an HMRC refund. UC receipts include it (reg 57(4))."""
     return r["amount"] > 0 and r["category"] == TAXNI_CATEGORY
+
+
+def is_vat_refund(r):
+    """A VAT repayment from HMRC. UC receipts include refunds of VAT relating to the trade (reg 57(4))."""
+    return r["amount"] > 0 and r["category"] == VAT_HMRC_CATEGORY
+
+
+def is_vat_payment(r):
+    """VAT paid to HMRC. For UC this is only deducted if the user reports VAT-inclusive earnings (default off)."""
+    return r["amount"] < 0 and r["category"] == VAT_HMRC_CATEGORY
 
 
 def is_ignored_positive(r):

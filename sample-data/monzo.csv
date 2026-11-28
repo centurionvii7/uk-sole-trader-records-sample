@@ -1,0 +1,6 @@
+Transaction ID,Date,Time,Type,Name,Emoji,Category,Amount,Currency,Local amount,Local currency,Notes and #tags,Address,Receipt,Description,Category split,Money Out,Money In
+tx_0001,06/10/2026,10:01:00,Faster payment,Sample Customer One,,Income,120.00,GBP,120.00,GBP,,,,INV-1001,,,120.00
+tx_0002,07/10/2026,09:12:00,Card payment,Royal Mail,,Shopping,-8.45,GBP,-8.45,GBP,,,,ROYAL MAIL GROUP LONDON,,8.45,
+tx_0003,09/10/2026,14:30:00,Pot transfer,Holiday Pot,,Savings,-50.00,GBP,-50.00,GBP,,,,pot_0000test,,50.00,
+tx_0004,12/10/2026,16:45:00,Card payment,Pretend Fabrics Ltd,,Shopping,-32.10,GBP,-32.10,GBP,,,,PRETEND FABRICS,,32.10,
+tx_0005,15/10/2026,08:00:00,Faster payment,Sample Customer Two,,Income,75.50,GBP,75.50,GBP,,,,INV-1002,,,75.50

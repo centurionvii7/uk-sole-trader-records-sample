@@ -60,5 +60,38 @@ class SampleTests(unittest.TestCase):
         self.assertTrue(any("Possible duplicate" in x["flags"] for x in r))
 
 
+class ReviewFixTests(unittest.TestCase):
+    """Loan capital and refund categorisation (UC regulations 57(4) and 58(3)(c))."""
+
+    def cat(self, desc, amount):
+        cfg = ledger.load_rules(ROOT / "bank-csv-to-ledger" / "ledger.py")
+        return ledger.categorise(desc, common.D(amount), cfg)[0]
+
+    def test_loan_capital_is_not_an_expense_category(self):
+        self.assertEqual(self.cat("FUNDING CIRCLE LOAN REPAYMENT", "-200"), "Loan capital repayment (not an expense)")
+        self.assertIn("Loan capital repayment (not an expense)", common.NOT_EXPENSE_CATEGORIES)
+        r = {"amount": common.D("-200"), "category": "Loan capital repayment (not an expense)"}
+        self.assertFalse(common.is_hmrc_expense(r))
+        self.assertFalse(common.is_expense_category(r))
+
+    def test_loan_interest_stays_an_expense(self):
+        self.assertEqual(self.cat("LOAN INTEREST", "-20"), "Loan interest")
+
+    def test_refunds_are_flagged_not_dropped(self):
+        self.assertEqual(self.cat("HMRC VAT REFUND", "80"), "Income Tax / NI paid (UC only)")
+        self.assertEqual(self.cat("SUPPLIER REFUND", "50"), "UNREVIEWED")
+        self.assertEqual(self.cat("HMRC CHILD BENEFIT", "50"), "UNREVIEWED")
+        refund = {"amount": common.D("50"), "category": "Cost of goods bought for resale"}
+        self.assertTrue(common.is_expense_refund(refund))
+        self.assertTrue(common.is_tax_refund({"amount": common.D("80"), "category": "Income Tax / NI paid (UC only)"}))
+
+    def test_readme_and_disclaimer_wording(self):
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("not tax or benefits advice", readme)
+        self.assertIn("announced, not law", readme)
+        self.assertIn("statutory rights", readme)
+        self.assertIn("statutory rights", (ROOT / "DISCLAIMER.md").read_text())
+
+
 if __name__ == "__main__":
     unittest.main()

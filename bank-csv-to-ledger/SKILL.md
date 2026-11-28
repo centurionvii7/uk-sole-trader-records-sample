@@ -12,6 +12,8 @@ A calculator and records helper, not tax or benefits advice. Check GOV.UK or an 
 2. Run: `python3 ledger.py STATEMENT.csv -o ledger.csv` (add `--bank monzo|starling|barclays|hsbc|lloyds-halifax|natwest-rbs` if detection fails, or `--map date=COL,description=COL,amount=COL`, or `in=COL,out=COL` for two-column layouts).
 3. Open `ledger.csv` with the user. For every row with category `UNREVIEWED` or a `flags` note, ask the user to choose the category. Never decide for them.
 4. Set `include=N` for personal rows and transfers. Money moved between the user's own accounts is not income.
+   - Repayments of business loan capital are filed as "Loan capital repayment (not an expense)" and left out of totals; ask the user to split out any interest as "Loan interest".
+   - Refunds received are flagged: a supplier refund takes the same category as the original cost so it nets off; a refund of tax, VAT or NI is kept in the UC-only tax category.
 5. Dates are always read day-first. Check the first few rows against the statement.
 6. Edit `categories.json` to teach it the user's regular suppliers. Matches are suggestions only.
 

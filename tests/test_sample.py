@@ -78,7 +78,10 @@ class ReviewFixTests(unittest.TestCase):
         self.assertEqual(self.cat("LOAN INTEREST", "-20"), "Loan interest")
 
     def test_refunds_are_flagged_not_dropped(self):
-        self.assertEqual(self.cat("HMRC VAT REFUND", "80"), "Income Tax / NI paid (UC only)")
+        self.assertEqual(self.cat("HMRC VAT REFUND", "80"), "VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)")
+        self.assertEqual(self.cat("VAT CUMBERNAULD", "-120"), "VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)")
+        self.assertEqual(self.cat("HMRC TAX REFUND", "80"), "Income Tax / NI paid (UC only)")
+        self.assertIn("VAT paid to / repaid by HMRC (UC only, VAT-inclusive reporting)", common.UC_ONLY_CATEGORIES)
         self.assertEqual(self.cat("SUPPLIER REFUND", "50"), "UNREVIEWED")
         self.assertEqual(self.cat("HMRC CHILD BENEFIT", "50"), "UNREVIEWED")
         refund = {"amount": common.D("50"), "category": "Cost of goods bought for resale"}
